@@ -5,7 +5,7 @@ import { CopyCommand } from "@/components/copy-command";
 import { GradientField } from "@/components/effects/gradient-field";
 import { ScrambleText } from "@/components/effects/scramble-text";
 import { AuroraDither, ContourDither, GlowDither, HorizonDither, MainStreet, Nebula } from "@/components/scenes";
-import { INSTALL, SITE } from "@/lib/site";
+import { asset, INSTALL, SITE } from "@/lib/site";
 
 export default function Home() {
   return (
@@ -34,7 +34,7 @@ function Logo() {
   return (
     <span className="flex items-center gap-2 font-mono text-[15px] font-medium tracking-tight">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/icon.svg" alt="" width={18} height={18} className="pixelated" />
+      <img src={asset("/icon.svg")} alt="" width={18} height={18} className="pixelated" />
       upsite
     </span>
   );
@@ -255,7 +255,7 @@ function BeforeAfter() {
           <Phone label="before · FrontPage, © 2014">
             {/* A phone shows a desktop page with no viewport tag at ~980px wide, shrunk to fit. */}
             <iframe
-              src="/demo/before.html"
+              src={asset("/demo/before.html")}
               title="Bright Smile Dental's current site, as a phone shows it"
               sandbox=""
               loading="lazy"
@@ -264,7 +264,7 @@ function BeforeAfter() {
           </Phone>
           <div className="hidden font-hand text-3xl text-accent sm:block">→</div>
           <Phone label="after · built by your agent">
-            <iframe src="/demo/after.html" title="The new site Upsite built for Bright Smile Dental" sandbox="" loading="lazy" className="h-full w-full border-0" />
+            <iframe src={asset("/demo/after.html")} title="The new site Upsite built for Bright Smile Dental" sandbox="" loading="lazy" className="h-full w-full border-0" />
           </Phone>
         </div>
         <p className="mx-auto mt-10 max-w-lg text-center text-sm leading-relaxed text-muted">
