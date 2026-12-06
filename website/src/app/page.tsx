@@ -245,14 +245,6 @@ function Phone({ children, label }: { children: React.ReactNode; label: string }
   );
 }
 
-function lockPhonePreview(iframe: HTMLIFrameElement) {
-  try {
-    iframe.contentWindow?.scrollTo(0, 0);
-  } catch {
-    /* sandbox / cross-origin — ignore */
-  }
-}
-
 function BeforeAfter() {
   return (
     <section className="relative isolate mx-auto max-w-5xl px-5 pt-32">
@@ -271,7 +263,6 @@ function BeforeAfter() {
               sandbox=""
               loading="eager"
               scrolling="no"
-              onLoad={(e) => lockPhonePreview(e.currentTarget)}
               className="h-full w-full border-0 bg-white"
             />
           </Phone>
@@ -285,7 +276,6 @@ function BeforeAfter() {
               sandbox=""
               loading="eager"
               scrolling="no"
-              onLoad={(e) => lockPhonePreview(e.currentTarget)}
               className="h-full w-full border-0"
             />
           </Phone>
