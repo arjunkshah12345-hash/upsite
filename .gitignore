@@ -1,0 +1,16 @@
+node_modules/
+dist/
+upsite-data/
+upsite-demo/
+export/
+upsite.config.json
+*.log
+.env
+.env.*
+
+# website
+website/.next/
+website/out/
+website/next-env.d.ts
+*.tsbuildinfo
+.DS_Store

@@ -1,0 +1,36 @@
+{
+  "dataDir": "upsite-data",
+  "sender": {
+    "name": "",
+    "company": "",
+    "email": "",
+    "replyTo": "",
+    "physicalAddress": "",
+    "website": "",
+    "phone": ""
+  },
+  "offer": {
+    "price": "",
+    "turnaround": "this week"
+  },
+  "outreach": {
+    "dailyCap": 20,
+    "minSecondsBetweenSends": 90,
+    "transport": "eml",
+    "previewBaseUrl": "",
+    "unsubscribeUrl": ""
+  },
+  "agent": {
+    "default": "claude",
+    "timeoutMinutes": 15
+  },
+  "sources": {
+    "contact": "",
+    "googlePlacesApiKeyEnv": "GOOGLE_PLACES_API_KEY"
+  },
+  "audit": {
+    "respectRobots": true,
+    "pagespeed": false,
+    "timeoutSeconds": 15
+  }
+}

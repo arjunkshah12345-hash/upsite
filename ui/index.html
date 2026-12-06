@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upsite</title>
+<style>
+:root{--bg:#0c0d10;--panel:#14161b;--panel2:#1b1e25;--line:#262a33;--ink:#eceef2;--muted:#8a91a0;--accent:#7c9cff;--hot:#ff6b5a;--warm:#ffb547;--cold:#5fd3a2;--r:12px;color-scheme:dark}
+@media (prefers-color-scheme:light){:root{--bg:#f6f7f9;--panel:#fff;--panel2:#f1f3f6;--line:#e3e6eb;--ink:#14161b;--muted:#5d6472;--accent:#3d5cff;color-scheme:light}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Inter,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+header{display:flex;align-items:center;gap:16px;padding:14px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:3;flex-wrap:wrap}
+.logo{font-weight:800;letter-spacing:-.02em;font-size:18px;display:flex;align-items:center;gap:8px}.logo b{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#b07cff);display:inline-block}
+.pill{padding:4px 10px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);font-size:12px}
+.warn{background:color-mix(in srgb,var(--warm) 15%,transparent);border-color:color-mix(in srgb,var(--warm) 40%,transparent);color:var(--warm)}
+form.find{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+input,select,textarea{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+textarea{width:100%;min-height:280px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.55}
+button{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:8px 13px;cursor:pointer;font-weight:600}
+button:hover{border-color:var(--accent)}button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.danger{color:var(--hot)}button:disabled{opacity:.45;cursor:not-allowed}
+main{display:grid;grid-template-columns:minmax(320px,420px) 1fr;height:calc(100vh - 62px)}
+@media(max-width:900px){main{grid-template-columns:1fr;height:auto}}
+.list{border-right:1px solid var(--line);overflow:auto}
+.filters{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);flex-wrap:wrap}
+.filters button{padding:4px 10px;font-size:12px;border-radius:99px}.filters button.on{border-color:var(--accent);color:var(--accent)}
+.row{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+.row:hover,.row.sel{background:var(--panel)}
+.score{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:13px}
+.hot{background:color-mix(in srgb,var(--hot) 18%,transparent);color:var(--hot)}.warm{background:color-mix(in srgb,var(--warm) 18%,transparent);color:var(--warm)}.cold{background:color-mix(in srgb,var(--cold) 16%,transparent);color:var(--cold)}.none{background:var(--panel2);color:var(--muted)}
+.name{font-weight:650}.sub{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.detail{overflow:auto;padding:22px 26px}
+.empty{color:var(--muted);text-align:center;margin-top:18vh}
+h2{margin:0 0 4px;font-size:22px;letter-spacing:-.01em}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-top:16px}
+.card h3{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.issues{list-style:none;margin:0;padding:0}.issues li{display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}.issues li:last-child{border:0}
+.sev{font-size:10px;font-weight:800;text-transform:uppercase;padding:2px 7px;border-radius:5px;height:fit-content;margin-top:2px}
+.sev.high{background:color-mix(in srgb,var(--hot) 18%,transparent);color:var(--hot)}.sev.medium{background:color-mix(in srgb,var(--warm) 18%,transparent);color:var(--warm)}.sev.low{background:var(--panel2);color:var(--muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.frame{width:100%;height:620px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.frames{display:grid;grid-template-columns:1fr 390px;gap:14px}@media(max-width:1300px){.frames{grid-template-columns:1fr}}
+.phone{height:720px}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:4px 12px;font-size:13px}.kv div:nth-child(odd){color:var(--muted)}
+.lint{color:var(--warm);font-size:13px;margin:8px 0 0;padding-left:18px}
+.log{font:12px/1.5 ui-monospace,monospace;background:var(--panel2);border-radius:8px;padding:10px;max-height:180px;overflow:auto;white-space:pre-wrap;color:var(--muted)}
+.toast{position:fixed;bottom:18px;right:18px;background:var(--panel);border:1px solid var(--line);padding:12px 16px;border-radius:10px;max-width:420px;box-shadow:0 12px 40px rgba(0,0,0,.35);z-index:9}
+.toast.err{border-color:var(--hot)}
+a{color:var(--accent)}
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;max-width:520px}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><b></b>Upsite</div>
+  <span class="pill" id="sendpill">0/20 today</span>
+  <span class="pill warn" id="senderwarn" hidden></span>
+  <form class="find" id="find">
+    <select name="source" title="Data source"><option value="osm">OpenStreetMap (free)</option><option value="google">Google Places (API key)</option><option value="csv">CSV file</option></select>
+    <input name="area" placeholder="Area, e.g. Austin, TX" size="18">
+    <input name="category" placeholder="Category, e.g. plumber" list="cats" size="14"><datalist id="cats"></datalist>
+    <input name="csv" placeholder="path/to/list.csv" size="16" hidden>
+    <input name="limit" type="number" value="40" min="1" max="200" style="width:72px" title="Max results">
+    <button class="primary">Find businesses</button>
+  </form>
+</header>
+<main>
+  <section class="list">
+    <div class="filters" id="filters"></div>
+    <div id="rows"></div>
+  </section>
+  <section class="detail" id="detail"><div class="empty">Find businesses, or pick one on the left.<br><br>Upsite never sends anything without you approving each email.</div></section>
+</main>
+<dialog id="confirm"><form method="dialog">
+  <h3 style="margin-top:0">Send this email?</h3>
+  <p id="confirmText"></p>
+  <p>Type the recipient address to confirm:</p>
+  <input id="confirmInput" style="width:100%" autocomplete="off">
+  <p class="sub">It goes out through <b id="confirmTransport"></b>. You can't unsend it.</p>
+  <div class="actions" style="justify-content:flex-end"><button value="cancel">Cancel</button><button class="primary" value="ok" id="confirmOk">Send</button></div>
+</form></dialog>
+<script>
+const TOKEN="__UPSITE_TOKEN__";
+let S=null, sel=null, filter="all", polling=new Set();
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function api(path,body){const r=await fetch(path,{method:body?"POST":"GET",headers:{"x-upsite-token":TOKEN,"content-type":"application/json"},body:body?JSON.stringify(body):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||r.statusText);return j}
+function toast(msg,err){const t=document.createElement("div");t.className="toast"+(err?" err":"");t.textContent=msg;document.body.append(t);setTimeout(()=>t.remove(),err?7000:3500)}
+const FILTERS=[["all","All"],["hot","Hot"],["warm","Warm"],["drafted","Drafted"],["approved","Approved"],["sent","Sent"]];
+function renderFilters(){$("#filters").innerHTML=FILTERS.map(([k,l])=>`<button class="${filter===k?"on":""}" data-f="${k}">${l}</button>`).join("")}
+$("#filters").onclick=e=>{const f=e.target.dataset.f;if(f){filter=f;renderFilters();renderRows()}};
+function renderRows(){
+  const ls=S.leads.filter(l=>filter==="all"||l.grade===filter||l.status===filter);
+  $("#rows").innerHTML=ls.length?ls.map(l=>`<div class="row ${sel===l.id?"sel":""}" data-id="${l.id}">
+    <div class="score ${l.grade||"none"}">${l.score??"–"}</div>
+    <div style="min-width:0"><div class="name">${esc(l.name)}</div><div class="sub">${esc(l.category)}${l.city?" · "+esc(l.city):""} · ${esc(l.topIssue||(l.website?"not checked":"no website"))}</div></div>
+    <div class="status">${esc(l.status)}</div></div>`).join(""):`<div class="empty" style="margin-top:40px">Nothing here yet.</div>`;
+}
+$("#rows").onclick=e=>{const r=e.target.closest(".row");if(r){sel=r.dataset.id;renderRows();loadDetail()}};
+async function refresh(){
+  S=await api("/api/state");
+  $("#sendpill").textContent=`${S.sentToday}/${S.dailyCap} sent today · ${S.transport}`;
+  const w=$("#senderwarn");w.hidden=!S.senderProblems.length;w.textContent=S.senderProblems.length?"Finish sender details in upsite.config.json before sending":"";w.title=S.senderProblems.join("\n");
+  $("#cats").innerHTML=S.categories.map(c=>`<option value="${c}">`).join("");
+  renderRows();
+}
+async function loadDetail(){
+  if(!sel)return;
+  const {lead:l,previewLink,sendBlockedReason}=await api("/api/leads/"+sel);
+  const a=l.audit, d=l.draft, running=S.jobs.filter(j=>j.leadId===l.id&&j.status==="running");
+  const agentOpts=S.agentChoices.map(n=>{const info=S.agents.find(x=>x.name===n);return `<option value="${n}" ${n===S.defaultAgent?"selected":""}>${n}${info?(info.installed?"":" (not installed)"):" (built-in)"}</option>`}).join("");
+  $("#detail").innerHTML=`
+  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:start">
+    <div><h2>${esc(l.name)}</h2><div class="sub">${esc(l.category)} · ${esc(l.address||l.city||"")} · source: ${esc(l.sourceAttribution)}</div></div>
+    <div class="actions"><button data-a="audit">Re-check site</button><button data-a="skip">Skip</button><button class="danger" data-a="suppress" title="Add to do-not-contact list">Do not contact</button></div>
+  </div>
+  ${running.length?`<div class="card"><h3>Working…</h3><div class="log" id="joblog">${esc(running.map(j=>j.kind+": "+(j.last||"started")).join("\n"))}</div></div>`:""}
+  <div class="card"><h3>Current web presence ${a?`· score ${a.score}/100 (${a.grade})`:""}</h3>
+    <div class="kv"><div>Website</div><div>${l.website?`<a href="${esc(l.website)}" target="_blank" rel="noopener noreferrer">${esc(l.website)}</a>`:"none"}</div>
+    <div>Phone</div><div>${esc(l.phone||"—")}</div><div>Email</div><div>${esc(l.email||"—")} ${l.emailSource?`<span class="sub">(from ${esc(l.emailSource)})</span>`:""}</div>
+    ${a?.responseMs?`<div>Load time</div><div>${(a.responseMs/1000).toFixed(1)}s</div>`:""}${a?.robotsBlocked?`<div>Note</div><div>Site's robots.txt asks tools not to read it, so we didn't.</div>`:""}</div>
+    ${a?`<ul class="issues" style="margin-top:10px">${a.issues.map(i=>`<li><span class="sev ${i.severity}">${i.severity}</span><div><b>${esc(i.label)}</b><div class="sub" style="white-space:normal">${esc(i.detail)}</div></div></li>`).join("")||"<li>No problems found — probably not a good lead.</li>"}</ul>`:"<p class='sub'>Not checked yet.</p>"}
+  </div>
+  <div class="card"><h3>New website</h3>
+    <div class="actions"><select id="agent">${agentOpts}</select><button class="primary" data-a="generate">${l.site?"Regenerate":"Generate site"}</button>
+    ${l.site?`<a href="/preview/${l.id}/" target="_blank">Open preview ↗</a><span class="sub">by ${esc(l.site.agent)} in ${(l.site.durationMs/1000).toFixed(0)}s</span>`:""}</div>
+    ${l.site?.warnings?.length?`<ul class="lint">${l.site.warnings.map(w=>`<li>${esc(w)}</li>`).join("")}</ul>`:""}
+    ${l.site?`<div class="frames" style="margin-top:12px"><iframe class="frame" sandbox="allow-scripts allow-popups" src="/preview/${l.id}/" title="Desktop preview"></iframe><iframe class="frame phone" sandbox="allow-scripts allow-popups" src="/preview/${l.id}/" title="Phone preview" style="width:390px;max-width:100%"></iframe></div>
+      <div class="actions" style="margin-top:10px"><input id="puburl" placeholder="https:// where you deployed this preview (optional)" value="${esc(l.site.publicUrl||"")}" style="flex:1;min-width:260px"><button data-a="public-url">Save link</button></div>`:""}
+  </div>
+  <div class="card"><h3>Outreach email ${d?.approvedAt?"· approved":""}</h3>
+    ${d?`<div class="kv" style="margin-bottom:8px"><div>To</div><div><input id="to" value="${esc(d.to)}" style="width:100%"></div><div>Subject</div><div><input id="subject" value="${esc(d.subject)}" style="width:100%"></div>
+      ${d.subjectAlternatives?.length?`<div>Other subjects</div><div>${d.subjectAlternatives.map(s=>`<a href="#" data-subj="${esc(s)}">${esc(s)}</a>`).join(" · ")}</div>`:""}</div>
+      <textarea id="body">${esc(d.body)}</textarea>
+      ${d.lintWarnings?.length?`<ul class="lint">${d.lintWarnings.map(w=>`<li>${esc(w)}</li>`).join("")}</ul>`:""}
+      ${!previewLink&&!l.site?.screenshot?`<p class="sub">No preview link or screenshot yet: deploy the preview and paste its link above, or install Playwright for a screenshot.</p>`:""}
+      <div class="actions" style="margin-top:10px"><button data-a="save">Save edits</button>
+        ${d.approvedAt?`<button data-a="unapprove">Unapprove</button><button class="primary" data-a="send" ${sendBlockedReason||l.status==="sent"?"disabled":""}>Send this one</button>`:`<button class="primary" data-a="approve">Approve</button>`}
+        <select id="writer"><option value="template">Writer: built-in</option>${S.agentChoices.filter(n=>n!=="template").map(n=>`<option value="${n}">Writer: ${n}</option>`).join("")}</select><button data-a="draft">Redraft</button></div>
+      ${sendBlockedReason&&d.approvedAt?`<p class="sub" style="color:var(--warm)">${esc(sendBlockedReason)}</p>`:""}
+      ${l.status==="sent"?`<p class="sub">Sent ${esc(l.sentAt)}.</p>`:""}`
+    :`<div class="actions"><select id="writer"><option value="template">Writer: built-in</option>${S.agentChoices.filter(n=>n!=="template").map(n=>`<option value="${n}">Writer: ${n}</option>`).join("")}</select><button class="primary" data-a="draft">Draft email</button></div>`}
+  </div>`;
+}
+$("#detail").onclick=async e=>{
+  const s=e.target.dataset.subj;if(s){e.preventDefault();$("#subject").value=s;return}
+  const a=e.target.dataset.a;if(!a||!sel)return;
+  try{
+    if(a==="generate"){const r=await api(`/api/leads/${sel}/generate`,{agent:$("#agent").value});watch(r.job);toast("Generating — this can take a few minutes with an AI agent.")}
+    else if(a==="audit"){watch((await api(`/api/leads/${sel}/audit`,{})).job)}
+    else if(a==="draft"){watch((await api(`/api/leads/${sel}/draft`,{writer:$("#writer").value})).job)}
+    else if(a==="save"){await api(`/api/leads/${sel}/edit`,{to:$("#to").value,subject:$("#subject").value,body:$("#body").value});toast("Saved.")}
+    else if(a==="approve"){await api(`/api/leads/${sel}/edit`,{to:$("#to").value,subject:$("#subject").value,body:$("#body").value});await api(`/api/leads/${sel}/approve`,{});toast("Approved. Nothing has been sent.")}
+    else if(a==="unapprove"){await api(`/api/leads/${sel}/unapprove`,{})}
+    else if(a==="public-url"){await api(`/api/leads/${sel}/public-url`,{url:$("#puburl").value.trim()});toast("Saved. Redraft the email to include the link.")}
+    else if(a==="skip"||a==="suppress"){if(a==="suppress"&&!confirm("Add this business to your do-not-contact list?"))return;await api(`/api/leads/${sel}/${a}`,{})}
+    else if(a==="send"){
+      const to=$("#to").value;$("#confirmText").textContent=`"${$("#subject").value}" to ${to}`;$("#confirmTransport").textContent=S.transport==="smtp"?"your SMTP account":"an .eml file in your outbox (you send it yourself)";$("#confirmInput").value="";
+      const dlg=$("#confirm");dlg.showModal();dlg.onclose=async()=>{if(dlg.returnValue!=="ok")return;try{await api(`/api/leads/${sel}/send`,{confirmTo:$("#confirmInput").value.trim()});toast("Sent.");await refresh();loadDetail()}catch(err){toast(err.message,true)}};return}
+    await refresh();loadDetail();
+  }catch(err){toast(err.message,true)}
+};
+function watch(id){polling.add(id);refresh().then(loadDetail)}
+setInterval(async()=>{if(!polling.size)return;for(const id of [...polling]){const j=await api("/api/jobs/"+id).catch(()=>null);if(!j||j.status!=="running"){polling.delete(id);if(j?.status==="error")toast(j.error,true);await refresh();loadDetail()}else{const el=$("#joblog");if(el)el.textContent=j.log.slice(-12).join("\n")}}},1500);
+const f=$("#find");f.source.onchange=()=>{const csv=f.source.value==="csv";f.csv.hidden=!csv;f.area.hidden=csv;f.category.hidden=csv};
+f.onsubmit=async e=>{e.preventDefault();try{const r=await api("/api/find",Object.fromEntries(new FormData(f)));toast("Searching and checking websites…");polling.add(r.job)}catch(err){toast(err.message,true)}};
+renderFilters();refresh().catch(e=>toast(e.message,true));
+</script>
+</body>
+</html>

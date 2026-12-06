@@ -1,0 +1,48 @@
+{
+  "name": "upsite",
+  "version": "0.1.0",
+  "description": "Find local businesses with weak websites, build them a better one with your own coding agent (Claude Code, Codex, Gemini, Cursor), and draft an outreach email you approve before anything is sent. Runs locally.",
+  "main": "dist/cli.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/cli.ts",
+    "start": "node dist/cli.js",
+    "demo": "tsx src/cli.ts demo",
+    "test": "node --import tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "local-business",
+    "website-generator",
+    "lead-generation",
+    "claude-code",
+    "codex",
+    "cli",
+    "outreach"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "nodemailer": "^6.10.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/nodemailer": "^8.0.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "type": "module",
+  "bin": {
+    "upsite": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "ui",
+    "samples",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "author": ""
+}
