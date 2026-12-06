@@ -5,33 +5,61 @@
 <meta name="robots" content="noindex">
 <title>Bright Smile Dental — before</title>
 <style>
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #fff; }
-  /* Intentionally no viewport meta — this is the broken desktop-on-phone demo. */
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #f7f7f7; }
   .stage {
     position: absolute;
     inset: 0;
     overflow: hidden;
     background:
-      repeating-linear-gradient(0deg, transparent, transparent 23px, rgba(0,0,0,.03) 24px),
+      linear-gradient(#ececec, #ececec) 0 0 / 100% 36px no-repeat,
+      repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(0,0,0,.035) 80px),
       #fff;
+  }
+  .chrome {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 10px;
+    border-bottom: 1px solid #ddd;
+    font: 10px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: #777;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #d0d0d0; }
+  .url {
+    flex: 1;
+    height: 18px;
+    border-radius: 4px;
+    background: #fff;
+    border: 1px solid #ddd;
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    overflow: hidden;
+    white-space: nowrap;
   }
   .page {
     position: absolute;
     top: 48px;
-    left: 10px;
+    left: 8px;
     width: 980px;
     transform: scale(0.255);
     transform-origin: top left;
     font-family: Arial, Helvetica, sans-serif;
+    color: #111;
   }
-  .page center { display: block; margin: 8px 0 14px; }
+  .page center { display: block; margin: 10px 0 16px; }
   .hint {
     position: absolute;
     left: 12px;
     right: 12px;
-    bottom: 18px;
+    bottom: 16px;
     font: 600 10px/1.35 ui-monospace, SFMono-Regular, Menlo, monospace;
-    letter-spacing: .04em;
+    letter-spacing: .05em;
     text-transform: uppercase;
     color: #9aa3ad;
     text-align: center;
@@ -40,14 +68,25 @@
 </head>
 <body>
   <div class="stage">
+    <div class="chrome" aria-hidden="true">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      <div class="url">http://brightsmile.example/</div>
+    </div>
     <div class="page">
       <center><font face="Arial" size="5" color="navy">Welcome to Bright Smile Dental!!!</font></center>
       <table width="800" border="0"><tr><td><table width="780"><tr><td><font size="2">Family dentistry in Springfield. Call (555) 010-2233.</font></td></tr></table></td></tr></table>
       <table width="800"><tr><td><a href="mailto:frontdesk@brightsmile.example">Email us</a></td></tr></table>
       <p><font size="1">Copyright © 2014 Bright Smile Dental</font></p>
+      <hr width="800" align="left" color="#cccccc">
+      <table width="800" border="0" cellpadding="4">
+        <tr>
+          <td width="260"><font size="2"><b>About us</b><br>Serving Springfield since 1998. Walk-ins welcome when schedule allows.</font></td>
+          <td width="260"><font size="2"><b>Hours</b><br>Mon-Fri 8am-5pm<br>Sat by appointment</font></td>
+          <td width="260"><font size="2"><b>Contact</b><br>88 Maple Ave<br>frontdesk@brightsmile.example</font></td>
+        </tr>
+      </table>
     </div>
-    <div class="hint">desktop page · no viewport · unreadably small</div>
+    <div class="hint">980px desktop · no viewport · unreadably small</div>
   </div>
-  <script>window.scrollTo(0,0);</script>
 </body>
 </html>
