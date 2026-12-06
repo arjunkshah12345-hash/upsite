@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bright Smile Dental — after preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap">
+<style>
+  :root {
+    --ink: #0f2533;
+    --hero-a: #0b3a4a;
+    --hero-b: #0e7490;
+    --accent: #0e7490;
+    --accent-ink: #fff;
+    --surface: #fff;
+    --font: "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    background: var(--hero-a);
+    font-family: var(--font);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .shell {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    color: #fff;
+    background:
+      radial-gradient(70% 60% at 90% 0%, rgba(255,255,255,.18), transparent 55%),
+      radial-gradient(50% 45% at 0% 100%, rgba(0,0,0,.28), transparent 60%),
+      linear-gradient(145deg, var(--hero-a), var(--hero-b));
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 42px 18px 0;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: var(--accent);
+    font: 800 0.8rem/1 var(--font);
+  }
+  .hero {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 18px 18px 88px;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+    margin-bottom: 14px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.22);
+    background: rgba(255,255,255,.12);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: 1.85rem;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+  .lede {
+    margin: 0 0 22px;
+    max-width: 18ch;
+    font-size: 0.98rem;
+    line-height: 1.45;
+    opacity: .9;
+  }
+  .btns { display: flex; flex-direction: column; gap: 10px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 16px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.92rem;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--accent-ink);
+    box-shadow: 0 10px 28px -12px #000;
+  }
+  .btn-ghost {
+    border: 1px solid rgba(255,255,255,.35);
+    background: rgba(255,255,255,.1);
+  }
+  .facts {
+    margin-top: 18px;
+    display: grid;
+    gap: 8px;
+    font-size: 0.78rem;
+    opacity: .88;
+  }
+  .facts span { display: flex; align-items: center; gap: 7px; }
+  .i { width: 16px; height: 16px; flex: none; }
+  .bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    gap: 8px;
+    padding: 10px 12px 14px;
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(127,127,127,.2);
+  }
+  .bar .btn {
+    flex: 1;
+    padding: 12px 10px;
+    font-size: 0.85rem;
+  }
+  .bar .btn-ghost {
+    color: var(--ink);
+    border-color: rgba(127,127,127,.35);
+    background: #fff;
+  }
+</style>
+</head>
+<body>
+  <div class="shell">
+    <div class="top"><span class="mark" aria-hidden="true">BS</span>Bright Smile Dental</div>
+    <div class="hero">
+      <span class="eyebrow">
+        <svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+        Dentist · Springfield
+      </span>
+      <h1>Bright Smile Dental</h1>
+      <p class="lede">Friendly, trusted care for Springfield.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="tel:5550102233">
+          <svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8z"/></svg>
+          Call to book
+        </a>
+        <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Bright%20Smile%20Dental%2C%2088%20Maple%20Ave%2C%20Springfield" target="_blank" rel="noopener">
+          <svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+          Get directions
+        </a>
+      </div>
+      <div class="facts">
+        <span>
+          <svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+          88 Maple Ave, Springfield
+        </span>
+        <span>
+          <svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.4 3.2 1.9-.8 1.3L11 13V7h2v5.4z"/></svg>
+          Mon–Fri 08:00–17:00
+        </span>
+      </div>
+    </div>
+    <nav class="bar" aria-label="Quick actions">
+      <a class="btn btn-primary" href="tel:5550102233">
+        <svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8z"/></svg>
+        Call
+      </a>
+      <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Bright%20Smile%20Dental%2C%2088%20Maple%20Ave%2C%20Springfield" target="_blank" rel="noopener">
+        <svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+        Directions
+      </a>
+    </nav>
+  </div>
+  <script>window.scrollTo(0,0);</script>
+</body>
+</html>

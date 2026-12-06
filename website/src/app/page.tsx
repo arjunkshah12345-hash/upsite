@@ -236,13 +236,21 @@ function Audit() {
 function Phone({ children, label }: { children: React.ReactNode; label: string }) {
   return (
     <figure className="flex flex-col items-center">
-      <div className="relative h-[560px] w-[280px] overflow-hidden rounded-[2.4rem] border border-border-strong bg-black p-2 shadow-[0_30px_80px_-20px_rgb(0_0_0/0.8)]">
-        <div className="absolute top-3 left-1/2 z-10 h-5 w-20 -translate-x-1/2 rounded-full bg-black" />
-        <div className="relative h-full w-full overflow-hidden rounded-[1.9rem] bg-white">{children}</div>
+      <div className="relative h-[540px] w-[270px] overflow-hidden rounded-[2.35rem] border border-white/15 bg-[#0a0a0c] p-[9px] shadow-[0_28px_70px_-28px_rgb(0_0_0/0.85)] ring-1 ring-white/5">
+        <div className="pointer-events-none absolute top-[14px] left-1/2 z-20 h-[22px] w-[86px] -translate-x-1/2 rounded-full bg-black" />
+        <div className="relative h-full w-full overflow-hidden rounded-[1.85rem] bg-[#0b3a4a]">{children}</div>
       </div>
-      <figcaption className="mt-4 font-mono text-xs text-muted">{label}</figcaption>
+      <figcaption className="mt-4 font-mono text-[11px] tracking-[0.08em] text-muted uppercase">{label}</figcaption>
     </figure>
   );
+}
+
+function lockPhonePreview(iframe: HTMLIFrameElement) {
+  try {
+    iframe.contentWindow?.scrollTo(0, 0);
+  } catch {
+    /* sandbox / cross-origin — ignore */
+  }
 }
 
 function BeforeAfter() {
@@ -250,21 +258,36 @@ function BeforeAfter() {
     <section className="relative isolate mx-auto max-w-5xl px-5 pt-32">
       <SectionHead eyebrow="BEFORE / AFTER" title="Same business, same facts, a site that works on a phone." />
       <div className="relative mt-14">
-        <GradientField className="absolute inset-x-[-10%] top-10 bottom-10 -z-10 opacity-60 blur-2xl" fade={1} colors={["--accent", "#2a1f8f", "#08080a"]} />
-        <div className="flex flex-col items-center justify-center gap-10 sm:flex-row sm:gap-16">
+        <GradientField
+          className="absolute inset-x-[-8%] top-16 bottom-16 -z-10 opacity-45 blur-3xl"
+          fade={1}
+          colors={["#0e7490", "#123a4a", "#08080a"]}
+        />
+        <div className="flex flex-col items-center justify-center gap-12 sm:flex-row sm:gap-14">
           <Phone label="before · FrontPage, © 2014">
-            {/* A phone shows a desktop page with no viewport tag at ~980px wide, shrunk to fit. */}
             <iframe
-              src={asset("/demo/before.html")}
+              src={asset("/demo/before-phone.html")}
               title="Bright Smile Dental's current site, as a phone shows it"
               sandbox=""
-              loading="lazy"
-              className="absolute top-0 left-0 h-[1840px] w-[980px] origin-top-left scale-[0.2694] border-0"
+              loading="eager"
+              scrolling="no"
+              onLoad={(e) => lockPhonePreview(e.currentTarget)}
+              className="h-full w-full border-0 bg-white"
             />
           </Phone>
-          <div className="hidden font-hand text-3xl text-accent sm:block">→</div>
+          <div className="hidden select-none font-hand text-4xl leading-none text-accent sm:block" aria-hidden>
+            →
+          </div>
           <Phone label="after · built by your agent">
-            <iframe src={asset("/demo/after.html")} title="The new site Upsite built for Bright Smile Dental" sandbox="" loading="lazy" className="h-full w-full border-0" />
+            <iframe
+              src={asset("/demo/after-phone.html")}
+              title="The new site Upsite built for Bright Smile Dental"
+              sandbox=""
+              loading="eager"
+              scrolling="no"
+              onLoad={(e) => lockPhonePreview(e.currentTarget)}
+              className="h-full w-full border-0"
+            />
           </Phone>
         </div>
         <p className="mx-auto mt-10 max-w-lg text-center text-sm leading-relaxed text-muted">
